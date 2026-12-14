@@ -1,8 +1,11 @@
 #!/bin/sh
 
+epath="$0"
 flashbin="$1"
 board="$2"
 interface="$3"
+
+REPO_DIR="$(cd "$(dirname "$epath")" && pwd)"
 
 if [ -z "$flashbin" -o -z "$board" -o -z "$interface" ]; then
 	echo "Usage: $0 flash.bin board interface"
@@ -12,7 +15,7 @@ fi
 scansta_cmd=""
 sfp_jtag=""
 if [ "$board" = "afcv3" ]; then
-	scansta_cmd="svf afc-scansta.svf -quiet"
+	scansta_cmd="svf $REPO_DIR/afc-scansta.svf -quiet"
 elif [ "$board" = "afcv4" ]; then
 	sfp_jtag=""
 elif [ "$board" = "afcv4_sfp" ]; then
